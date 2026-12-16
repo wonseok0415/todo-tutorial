@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Trash2Icon } from "lucide-react"
+import { PencilIcon, Trash2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -72,7 +72,10 @@ export function TodoApp() {
         )}
       </div>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="py-6 text-center text-sm text-muted-foreground"
+        >
           {todos.length === 0
             ? "할 일이 없습니다"
             : "해당하는 할 일이 없습니다"}
@@ -162,6 +165,17 @@ function TodoItem({
         >
           {todo.text}
         </span>
+      )}
+      {!editing && (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={startEdit}
+          aria-label={`${todo.text} 수정`}
+          className="text-muted-foreground"
+        >
+          <PencilIcon />
+        </Button>
       )}
       <Button
         variant="ghost"

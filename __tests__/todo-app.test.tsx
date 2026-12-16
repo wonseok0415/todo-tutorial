@@ -72,6 +72,19 @@ describe("TodoApp", () => {
     expect(itemTexts()).toEqual(["운동하기", "우유 사기", "청소하기"])
   })
 
+  it("수정 버튼을 키보드로 눌러도 항목을 고칠 수 있다", async () => {
+    const { user, addTodo, itemTexts } = setup()
+    await addTodo("장보기")
+
+    screen.getByRole("button", { name: "장보기 수정" }).focus()
+    await user.keyboard("{Enter}")
+    const editInput = screen.getByRole("textbox", { name: "할 일 수정" })
+    await user.clear(editInput)
+    await user.type(editInput, "우유 사기{Enter}")
+
+    expect(itemTexts()).toEqual(["우유 사기"])
+  })
+
   it("5. 페이지를 새로고침해도 목록과 완료 표시가 그대로 남아 있다", async () => {
     const { user, addTodo, unmount } = setup()
     await addTodo("청소하기")
